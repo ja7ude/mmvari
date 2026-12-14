@@ -366,15 +366,15 @@ int __fastcall TOptDlgBox::Execute(DWORD dwPage)
 
 	PCRx2->Font = MainVARI->PCRX->Font;
 	long cz;
-	cz = MainVARI->m_Dump.m_Color[0].d;
+	cz = long(MainVARI->m_Dump.m_Color[0].d);
 	PCRx1->Color = cz;
-	cz = MainVARI->m_Dump.m_Color[1].d;
+	cz = long(MainVARI->m_Dump.m_Color[1].d);
 	PCRx2->Color = cz;
-	cz = MainVARI->m_Dump.m_Color[2].d;
+	cz = long(MainVARI->m_Dump.m_Color[2].d);
 	PCRx3->Color = cz;
-	cz = MainVARI->m_Dump.m_Color[3].d;
+	cz = long(MainVARI->m_Dump.m_Color[3].d);
 	PCRx4->Color = cz;
-	cz = MainVARI->m_Dump.m_Color[4].d;
+	cz = long(MainVARI->m_Dump.m_Color[4].d);
 	PCRx5->Color = cz;
 
 	//PCRx1->Color = MainVARI->m_Dump.m_Color[0].c;
@@ -388,13 +388,13 @@ int __fastcall TOptDlgBox::Execute(DWORD dwPage)
 	CBShowCtrl->Checked = sys.m_fShowCtrlCode;
 
 	PCTx2->Font = MainVARI->PCTX->Font;
-	cz = MainVARI->m_Edit[0].m_Color[0].c;
+	cz = long(MainVARI->m_Edit[0].m_Color[0].c);
 	PCTx1->Color = cz;
-	cz = MainVARI->m_Edit[0].m_Color[1].c;
+	cz = long(MainVARI->m_Edit[0].m_Color[1].c);
 	PCTx2->Color = cz;
-	cz = MainVARI->m_Edit[0].m_Color[2].c;
+	cz = long(MainVARI->m_Edit[0].m_Color[2].c);
 	PCTx3->Color = cz;
-	cz = MainVARI->m_Edit[0].m_Color[3].c;
+	cz = long(MainVARI->m_Edit[0].m_Color[3].c);
 	PCTx4->Color = cz;
 
 	//PCTx1->Color = MainVARI->m_Edit[0].m_Color[0].c;

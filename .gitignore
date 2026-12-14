@@ -1,16 +1,53 @@
-# Compiled Object files
-*.slo
-*.lo
+# MMVARI - C++Builder build artifacts
+*.obj
 *.o
-
-# Compiled Dynamic libraries
+*.tds
+*.map
+*.pch
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.rsm
+*.drc
+*.bpl
+*.dcp
+*.bpi
+*.a
 *.so
 *.dylib
-
-# Compiled Static libraries
-*.lai
+*.lo
+*.slo
 *.la
-*.a
-Mmvari.ini
-MMVARI.tds
-MMVARI.map
+*.lai
+
+# Build output folders
+Win32/
+Win64/
+Debug_Build/
+Release_Build/
+Debug/
+Release/
+
+# IDE personal / generated files
+__history/
+__recovery/
+*.cbproj.local
+*.identcache
+*.dsk
+*.stat
+*.~*
+*.bak
+*.tmp
+
+# Runtime-generated files
+/Mmvari.ini
+
+# macOS / zip leftovers
+__MACOSX/
+.DS_Store
+
+# Keep the reference executable tracked for now.
+# Uncomment the next line if you decide to stop tracking it.
+# MMVARI.exe
+

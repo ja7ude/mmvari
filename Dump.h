@@ -159,7 +159,7 @@ public:
     void __fastcall DestroyCaret(void);
 	void __fastcall MoveCursor(int Key);
 	void __fastcall MoveCursor(int SX, int SY, BOOL fDown);
-	inline __fastcall DeleteChar(void){DeleteChar(FALSE);};
+	inline void __fastcall DeleteChar(void){DeleteChar(FALSE);};
 	BOOL __fastcall CanEdit(void);
 
 	BOOL __fastcall ClearAllSelect(BOOL fPaint);

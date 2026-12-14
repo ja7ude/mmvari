@@ -23,7 +23,7 @@
 #include <inifiles.hpp>
 #include <Grids.hpp>
 #include <Buttons.hpp>
-#include <values.h>
+#include <float.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -31,7 +31,7 @@
 #include <dir.h>
 #include <Wingdi.h>	//ja7ude 0522
 
-#define VERBETA ""
+#define VERBETA "B"            //ja7ude Dec. 14, 2026
 #define	VERNO	"0.46"         //ja7ude Nov. 27, 2025
 #define	INI_SCHEMA	3
 
@@ -122,7 +122,7 @@ typedef unsigned char *	LPUSTR;
 #endif
 
 #define ABS(c)	(((c)<0)?(-(c)):(c))
-#define AN(p)	(sizeof(p)/sizeof(*(p)))
+#define AN(p)	int(sizeof(p)/sizeof(*(p)))
 #define	CR		0x0d
 #define	LF		0x0a
 #define	TAB		'\t'

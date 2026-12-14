@@ -1304,7 +1304,7 @@ void __fastcall SetMBCP(BYTE charset)
 			cp = _MB_CP_ANSI;
 			break;
 	}
-	if( cp != _MB_CP_ANSI ){
+	if( cp != UINT(_MB_CP_ANSI) ){
 		CPINFO info;
 		if( GetCPInfo(cp, &info) != TRUE ){
 			cp = _MB_CP_ANSI;
@@ -3380,7 +3380,7 @@ static void __fastcall _cop(VSS *vs, VSS *vw)
 				vs->d /= vw->d;
 			}
 			else {
-				vs->d = MAXDOUBLE;
+				vs->d = DBL_MAX;
 			}
 			break;
 		case '%':

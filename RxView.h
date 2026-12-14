@@ -155,7 +155,7 @@ public:		// ƒ†[ƒU[éŒ¾
 	void __fastcall SetSpeed(double spd);
 	void __fastcall UpdateWaterWidth(void);
 	void __fastcall ChangeFont(void);
-	inline __fastcall PopupMode(int x, int y){
+	inline void __fastcall PopupMode(int x, int y){
 		PupMode->Popup(x, y);
     };
 

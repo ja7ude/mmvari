@@ -35,7 +35,7 @@ __fastcall TFileEdit::TFileEdit(TComponent* Owner)
 	m_hWnd = NULL;
     m_uMsg = 0;
 	m_FileName = "";
-	REdit->Font->Pitch = fpFixed;
+	REdit->Font->Pitch = (decltype(REdit->Font->Pitch))System::Uitypes::TFontPitch::fpFixed;
 	if( sys.m_MsgEng ){
 		REdit->Font->Name = "Courier New";
 		REdit->Font->Charset = ANSI_CHARSET;

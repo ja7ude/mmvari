@@ -6115,7 +6115,7 @@ BOOL __fastcall CViterbiQPSK::Do(double angle, double *pMetric)
 {
 	double dist[32];
 	int	   bits[32];
-	double min = MAXDOUBLE;
+	double min = DBL_MAX;
 
 	int i;
 	if( pMetric ){

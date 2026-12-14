@@ -209,7 +209,7 @@ void __fastcall CCradio::Execute()
 				while(1){
 					int len = RecvLen();
 					if( !len ) break;
-					if( len >= sizeof(dmy) ) len = sizeof(dmy);
+					if( len >= int(sizeof(dmy)) ) len = int(sizeof(dmy));
 					Read(dmy, len);
 					if( RADIO.PollType ){
 						BYTE *p = dmy;
@@ -288,7 +288,7 @@ _mmr:;
 		if( m_pRadio->Open(cp->StrPort) ){
 			m_CreateON = TRUE;
 			Priority = tpLower;
-			Resume();			// スレッドの実行
+			Start();			// スレッドの実行
 			return TRUE;
 		}
 		else {
@@ -350,7 +350,7 @@ _mmr:;
 	}
 	m_CreateON = TRUE;
 	Priority = tpLower;
-	Resume();			// スレッドの実行
+	Start();			// スレッドの実行
 	return TRUE;
 }
 /*#$%
@@ -854,7 +854,7 @@ void __fastcall CCradio::CatchPoll(BYTE c)
 		case RADIO_POLLFT2000:
         case RADIO_POLLFT950:
         case RADIO_POLLFT450:
-			if( m_rxcnt < sizeof(m_rxbuf) ){
+			if( m_rxcnt < int(sizeof(m_rxbuf)) ){
 				if( (c != 0x0d) && (c != 0x0f) ){
 					if( (c != ' ') || m_rxcnt ){
 						m_rxbuf[m_rxcnt] = c;		// Data
@@ -923,7 +923,7 @@ void __fastcall CCradio::CatchPoll(BYTE c)
 					}
 					break;
 				default:
-					if( m_rxcnt < sizeof(m_rxbuf) ){
+					if( m_rxcnt < int(sizeof(m_rxbuf)) ){
 						m_rxbuf[m_rxcnt] = c;		// Data
 						m_rxcnt++;
 						if( c == 0xfd ){
@@ -947,7 +947,7 @@ void __fastcall CCradio::CatchPoll(BYTE c)
 			break;
 		case RADIO_POLLKENWOOD:
 		case RADIO_POLLKENWOODN:
-			if( m_rxcnt < sizeof(m_rxbuf) ){
+			if( m_rxcnt < int(sizeof(m_rxbuf)) ){
 				if( (c != 0x0d) && (c != 0x0a) ){
 					if( (c != ' ') || m_rxcnt ){
 						m_rxbuf[m_rxcnt] = c;		// Data
@@ -967,7 +967,7 @@ void __fastcall CCradio::CatchPoll(BYTE c)
 			break;
 		case RADIO_POLLJST245:
 		case RADIO_POLLJST245N:
-			if( m_rxcnt < sizeof(m_rxbuf) ){
+			if( m_rxcnt < int(sizeof(m_rxbuf)) ){
 				if( (c == 'I') || m_rxcnt ){
 					m_rxbuf[m_rxcnt] = c;		// Data
 					m_rxcnt++;

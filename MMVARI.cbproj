@@ -4,8 +4,8 @@
         <ProjectType>CppVCLApplication</ProjectType>
         <MainSource>MMVARI.cpp</MainSource>
         <Base>True</Base>
-        <Config Condition="'$(Config)'==''">Debug</Config>
-        <ProjectVersion>20.1</ProjectVersion>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <ProjectVersion>20.3</ProjectVersion>
         <AppType>Application</AppType>
         <FrameworkType>VCL</FrameworkType>
         <Platform Condition="'$(Platform)'==''">Win32</Platform>
@@ -85,11 +85,11 @@
         <DCC_UnitSearchPath>.\;$(BDS)\lib;$(BDS)\lib\obj;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <ILINK_AppType>Windows</ILINK_AppType>
         <BCC_PCHCache>true</BCC_PCHCache>
-        <BRCC_IncludePath>..\vsais10;res;$(BDS)\include;$(BDS)\include\vcl;$(BRCC_IncludePath)</BRCC_IncludePath>
+        <BRCC_IncludePath>..\vsais10;res;$(BDS)\include;$(BRCC_IncludePath)</BRCC_IncludePath>
         <BCC_OptimizeForSpeed>true</BCC_OptimizeForSpeed>
-        <BCC_IncludePath>..\vsais10;res;$(BDS)\include;$(BDS)\include\vcl;$(BCC_IncludePath)</BCC_IncludePath>
+        <BCC_IncludePath>..\vsais10;res;$(BDS)\include;$(BCC_IncludePath)</BCC_IncludePath>
         <DCC_IncludePath>.\;$(BDS)\lib;$(BDS)\lib\obj;$(DCC_IncludePath)</DCC_IncludePath>
-        <TASM_IncludePath>..\vsais10;res;$(BDS)\include;$(BDS)\include\vcl;$(TASM_IncludePath)</TASM_IncludePath>
+        <TASM_IncludePath>..\vsais10;res;$(BDS)\include;$(TASM_IncludePath)</TASM_IncludePath>
         <FinalOutputDir>.</FinalOutputDir>
         <BCC_GenerateWindowsApp>true</BCC_GenerateWindowsApp>
         <AllPackageLibs>rtl.lib;vcl.lib</AllPackageLibs>
@@ -128,6 +128,7 @@
         <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+        <BCC_EnableBatchCompilation>true</BCC_EnableBatchCompilation>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1)'!=''">
         <ILINK_LibraryPath>$(BDS)\lib\debug;$(ILINK_LibraryPath);$(ILINK_LibraryPath)</ILINK_LibraryPath>
@@ -153,6 +154,7 @@
         <BT_BuildType>Debug</BT_BuildType>
         <Icon_MainIcon>MMVARI_Icon.ico</Icon_MainIcon>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
+        <BCC_wpar>false</BCC_wpar>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
         <BCC_Defines>_DEBUG;$(BCC_Defines);$(BCC_Defines)</BCC_Defines>
@@ -174,6 +176,7 @@
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Icon_MainIcon>MMVARI_Icon.ico</Icon_MainIcon>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
+        <BCC_wpar>false</BCC_wpar>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <BCC_Defines>NDEBUG;$(BCC_Defines);$(BCC_Defines)</BCC_Defines>
@@ -326,10 +329,6 @@
             <BuildOrder>-1</BuildOrder>
             <BuildOrder>0</BuildOrder>
         </CppCompile>
-        <ResFiles Include="mmvari.res">
-            <BuildOrder>32</BuildOrder>
-            <BuildOrder>18</BuildOrder>
-        </ResFiles>
         <CppCompile Include="Option.cpp">
             <BuildOrder>38</BuildOrder>
             <Form>OptDlgBox</Form>
@@ -395,8 +394,9 @@
             <DependentOn>Wave.h</DependentOn>
             <BuildOrder>21</BuildOrder>
         </CppCompile>
-        <FormResources Include="Option.dfm"/>
         <FormResources Include="MmcgDlg.dfm"/>
+        <FormResources Include="Option.dfm"/>
+        <FormResources Include="MacEdit.dfm"/>
         <FormResources Include="MacroKey.dfm"/>
         <FormResources Include="Main.dfm"/>
         <FormResources Include="PlayDlg.dfm"/>
@@ -408,7 +408,6 @@
         <FormResources Include="RadioSet.dfm"/>
         <FormResources Include="RMenuDlg.dfm"/>
         <FormResources Include="RxView.dfm"/>
-        <FormResources Include="MacEdit.dfm"/>
         <FormResources Include="ClockAdj.dfm"/>
         <FormResources Include="CodeVw.dfm"/>
         <FormResources Include="FEdit.dfm"/>
@@ -485,8 +484,8 @@
                     <Source Name="MainSource">MMVARI.cpp</Source>
                 </Source>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k290.bpl">Embarcadero C++Builder Office 2000 サーバー パッケージ</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp290.bpl">Embarcadero C++Builder Office XP サーバー パッケージ</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k370.bpl">Embarcadero C++Builder Office 2000 サーバー パッケージ</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp370.bpl">Embarcadero C++Builder Office XP サーバー パッケージ</Excluded_Packages>
                 </Excluded_Packages>
             </CPlusPlusBuilder.Personality>
             <Platforms>

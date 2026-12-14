@@ -222,7 +222,7 @@ void __fastcall CIndex::MakeIndex(int handle, FHD *hp)
 	SDMMLOG	sd;
 	for( i = 0; i < hp->size; i++ ){
 		rlen = read(handle, &sd, sizeof(sd));
-		if( rlen != sizeof(sd) ) break;
+		if( rlen != int(sizeof(sd)) ) break;
 		WriteIndex(sd.call, i);
 		if( sd.mode >= MODEMAX ){
 			int m = sd.mode - MODEMAX;
@@ -547,7 +547,7 @@ int __fastcall CLogFile::Close(void)
             }
 			m_Index.WriteIndex(m_Handle, &m_fhd);	// インデックスの格納
 			lseek(m_Handle, 0L, SEEK_SET);
-			if( write( m_Handle, &m_fhd, sizeof(m_fhd) ) != sizeof(m_fhd) ){
+			if( write( m_Handle, &m_fhd, sizeof(m_fhd) ) != int(sizeof(m_fhd)) ){
 				ErrorFWrite(m_FileName.c_str());
 				r = FALSE;
 			}
@@ -585,7 +585,7 @@ int __fastcall CLogFile::Open(LPCSTR pName, BOOL fNew)
 	int n = 0;
 	while(1){
 		if( (m_Handle = open(pName, omode, S_IREAD|S_IWRITE)) > 0 ){
-			if( read(m_Handle, &m_fhd, sizeof(m_fhd)) == sizeof(m_fhd) ){
+			if( read(m_Handle, &m_fhd, sizeof(m_fhd)) == int(sizeof(m_fhd)) ){
 				if( !strcmp(m_fhd.id, MMLOGID) ){
 					if( m_Index.ReadIndex(m_Handle, &m_fhd) != TRUE ){
 						m_Index.MakeIndex(m_Handle, &m_fhd);
@@ -604,7 +604,7 @@ int __fastcall CLogFile::Open(LPCSTR pName, BOOL fNew)
 			}
 			else if( omode & O_CREAT ){		// 新規ファイル　2回目のパスのみ
 				InitHeader();
-				if( write(m_Handle, &m_fhd, sizeof(m_fhd)) != sizeof(m_fhd) ){
+				if( write(m_Handle, &m_fhd, sizeof(m_fhd)) != int(sizeof(m_fhd)) ){
 					close(m_Handle);
 					ErrorMB("Cannot open '%s'.", pName);
 				}
@@ -693,7 +693,7 @@ int __fastcall CLogFile::GetData(SDMMLOG *sp, int n)
 		memset(sp, 0, sizeof(SDMMLOG));
 		return FALSE;
 	}
-	if( read( m_Handle, sp, sizeof(SDMMLOG) ) != sizeof(SDMMLOG) ){
+	if( read( m_Handle, sp, sizeof(SDMMLOG) ) != int(sizeof(SDMMLOG)) ){
 		memset(sp, 0, sizeof(SDMMLOG));
 		return FALSE;
 	}
@@ -715,7 +715,7 @@ int __fastcall CLogFile::PutData(SDMMLOG *sp, int n)
 		ErrorFWrite(m_FileName.c_str());
 		return FALSE;
 	}
-	if( write( m_Handle, sp, sizeof(SDMMLOG) ) != sizeof(SDMMLOG) ){
+	if( write( m_Handle, sp, sizeof(SDMMLOG) ) != int(sizeof(SDMMLOG)) ){
 		ErrorFWrite(m_FileName.c_str());
 		return FALSE;
 	}
